@@ -1,0 +1,15 @@
+apiVersion: 1
+
+datasources:
+  - name: SmartWeather
+    type: ranakurt-smartweather-datasource
+    uid: smartweather
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      apiBaseUrl: https://api.open-meteo.com/v1
+      defaultCity: istanbul
+      defaultLatitude: 41.0082
+      defaultLongitude: 28.9784
+      defaultPastDays: 7

@@ -1,0 +1,146 @@
+{
+  "uid": "smartweather-demo",
+  "title": "SmartWeather – Datasource Demo",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "refresh": "5m",
+  "tags": [
+    "sen0415",
+    "weather"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Istanbul – all metrics",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "ranakurt-smartweather-datasource",
+        "uid": "smartweather"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "ranakurt-smartweather-datasource",
+            "uid": "smartweather"
+          },
+          "city": "istanbul",
+          "metrics": [
+            "temperature_2m",
+            "relative_humidity_2m",
+            "wind_speed_10m",
+            "precipitation"
+          ]
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Temperature: Istanbul vs Ankara",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "ranakurt-smartweather-datasource",
+        "uid": "smartweather"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "ranakurt-smartweather-datasource",
+            "uid": "smartweather"
+          },
+          "city": "istanbul",
+          "metrics": [
+            "temperature_2m"
+          ]
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "ranakurt-smartweather-datasource",
+            "uid": "smartweather"
+          },
+          "city": "ankara",
+          "metrics": [
+            "temperature_2m"
+          ]
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Precipitation: London",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "datasource": {
+        "type": "ranakurt-smartweather-datasource",
+        "uid": "smartweather"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "ranakurt-smartweather-datasource",
+            "uid": "smartweather"
+          },
+          "city": "london",
+          "metrics": [
+            "precipitation"
+          ]
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}

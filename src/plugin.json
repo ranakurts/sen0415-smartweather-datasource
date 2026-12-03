@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "SmartWeather (Rana Neslihan Kurt)",
+  "id": "ranakurt-smartweather-datasource",
+  "metrics": true,
+  "info": {
+    "description": "Open-Meteo weather data source (temperature, humidity, wind speed, precipitation) for the SmartWeather AI project. Developed by Rana Neslihan Kurt for SEN0415, Fall 2026.",
+    "author": {
+      "name": "Rana Neslihan Kurt"
+    },
+    "keywords": ["datasource", "weather", "open-meteo", "SEN0415"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [
+      { "name": "Open-Meteo", "url": "https://open-meteo.com/" }
+    ],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "routes": [
+    {
+      "path": "openmeteo",
+      "url": "{{ .JsonData.apiBaseUrl }}"
+    },
+    {
+      "path": "archive",
+      "url": "https://archive-api.open-meteo.com/v1"
+    }
+  ],
+  "dependencies": {
+    "grafanaDependency": ">=11.0.0",
+    "plugins": []
+  }
+}
