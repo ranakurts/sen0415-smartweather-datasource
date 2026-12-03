@@ -64,7 +64,7 @@ export class DataSource extends DataSourceApi<WeatherQuery, WeatherOptions> {
     );
 
     data.sort((a, b) => (a.refId ?? '').localeCompare(b.refId ?? ''));
-    return errors.length ? { data, errors, error: errors[0] } : { data };
+    return errors.length ? { data, errors } : { data };
   }
 
   private async runQuery(target: WeatherQuery, from: number, to: number, now: number): Promise<DataFrame> {
