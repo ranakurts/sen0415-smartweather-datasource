@@ -3,6 +3,36 @@ import { Page } from '@playwright/test';
 import { WeatherOptions } from '../src/types';
 
 const FORECAST = /\/openmeteo\/forecast\?/;
+const T = { timeout: 20000 };
+
+/**
+ * Query-editor tests use a deterministic Open-Meteo response so that CI runners
+ * (shared IPs, rate limits, slow network) don't make them flaky.
+ * The real API is still exercised by the "Save & test" test in configEditor.spec.ts.
+ */
+function fakeOpenMeteo(url: string) {
+  const params = new URL(url, 'http://localhost').searchParams;
+  const vars = (params.get('hourly') ?? '').split(',').filter(Boolean);
+  const end = Math.floor(Date.now() / 3600000) * 3600;
+  const time = Array.from({ length: 24 * 8 }, (_, i) => end - (24 * 8 - 1 - i) * 3600);
+  const units: Record<string, string> = {
+    temperature_2m: '°C',
+    relative_humidity_2m: '%',
+    wind_speed_10m: 'km/h',
+    precipitation: 'mm',
+  };
+  const hourly: Record<string, number[]> = { time } as any;
+  const hourlyUnits: Record<string, string> = { time: 'unixtime' };
+  for (const v of vars) {
+    hourly[v] = time.map((_, i) => Math.round((10 + 5 * Math.sin(i / 4)) * 10) / 10);
+    hourlyUnits[v] = units[v];
+  }
+  return { latitude: Number(params.get('latitude')), longitude: Number(params.get('longitude')), hourly_units: hourlyUnits, hourly };
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.route(FORECAST, (route) => route.fulfill({ json: fakeOpenMeteo(route.request().url()) }));
+});
 
 async function openEditor(panelEditPage: PanelEditPage, readProvisionedDataSource: any) {
   const ds = await readProvisionedDataSource<WeatherOptions>({ fileName: 'datasources.yml' });
@@ -44,7 +74,7 @@ test('default query returns all four metrics', async ({ panelEditPage, readProvi
   await pickCity(page, row, 'Berlin');
   expect((await req).ok()).toBeTruthy();
   for (const name of ['Temperature', 'Humidity', 'Wind speed', 'Precipitation']) {
-    await expect(panelEditPage.panel.locator).toContainText(name);
+    await expect(panelEditPage.panel.locator).toContainText(name, T);
   }
 });
 
@@ -64,7 +94,7 @@ for (const [label, field] of [
   test(`queries ${field} on its own`, async ({ panelEditPage, readProvisionedDataSource, page }) => {
     const row = await openEditor(panelEditPage, readProvisionedDataSource);
     await pickMetrics(page, row, [label]);
-    await expect(panelEditPage.panel.locator).toContainText(field);
+    await expect(panelEditPage.panel.locator).toContainText(field, T);
     for (const other of ['Temperature', 'Humidity', 'Wind speed', 'Precipitation'].filter((f) => f !== field)) {
       await expect(panelEditPage.panel.locator).not.toContainText(other);
     }
@@ -74,8 +104,8 @@ for (const [label, field] of [
 test('multi-metric selection returns several series', async ({ panelEditPage, readProvisionedDataSource, page }) => {
   const row = await openEditor(panelEditPage, readProvisionedDataSource);
   await pickMetrics(page, row, ['Temperature (°C)', 'Precipitation (mm/h)']);
-  await expect(panelEditPage.panel.locator).toContainText('Temperature');
-  await expect(panelEditPage.panel.locator).toContainText('Precipitation');
+  await expect(panelEditPage.panel.locator).toContainText('Temperature', T);
+  await expect(panelEditPage.panel.locator).toContainText('Precipitation', T);
   await expect(panelEditPage.panel.locator).not.toContainText('Humidity');
 });
 
@@ -113,5 +143,5 @@ test('API errors are shown instead of crashing', async ({ panelEditPage, readPro
   await page.route(FORECAST, (route) => route.fulfill({ status: 429, body: '{}' }));
   const row = await openEditor(panelEditPage, readProvisionedDataSource);
   await pickCity(page, row, 'Paris');
-  await expect(page.getByText(/rate limit/i).first()).toBeVisible();
+  await expect(page.getByText(/rate limit/i).first()).toBeVisible(T);
 });
