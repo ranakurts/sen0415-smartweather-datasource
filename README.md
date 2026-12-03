@@ -87,7 +87,11 @@ E2E tests cover the config page, Save & test (success and failure), the query ed
 
 ## Screenshots
 
-See `docs/screenshots/`.
+![Save & test](docs/screenshots/save-test.png)
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+![Query editor](docs/screenshots/query-editor.png)
 
 ## Known limitations
 
