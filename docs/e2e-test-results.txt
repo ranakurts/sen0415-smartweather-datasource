@@ -1,0 +1,29 @@
+
+Running 16 tests using 8 workers
+
+  ✓   1 [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate (107ms)
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+@grafana/plugin-e2e: using vendored selectors for Grafana 13.2.4.
+  ✓   3 [chromium] › tests/configEditor.spec.ts:6:1 › config editor shows fields, defaults and the author name (9.1s)
+  ✓   2 [chromium] › tests/configEditor.spec.ts:31:1 › "Save & test" shows a readable error when the API is unreachable (10.0s)
+  ✓   8 [chromium] › tests/configEditor.spec.ts:20:1 › "Save & test" succeeds against the real Open-Meteo API (10.3s)
+  ✓   6 [chromium] › tests/queryEditor.spec.ts:41:1 › default query returns all four metrics (11.8s)
+  ✓   7 [chromium] › tests/queryEditor.spec.ts:64:3 › queries Temperature on its own (12.7s)
+  ✓   5 [chromium] › tests/queryEditor.spec.ts:64:3 › queries Humidity on its own (13.4s)
+  ✓   4 [chromium] › tests/queryEditor.spec.ts:34:1 › query editor renders with the author name (13.5s)
+  ✓   9 [chromium] › tests/queryEditor.spec.ts:51:1 › city selection changes the coordinates sent to the API (13.7s)
+  ✓  10 [chromium] › tests/queryEditor.spec.ts:64:3 › queries Wind speed on its own (11.3s)
+  ✓  11 [chromium] › tests/queryEditor.spec.ts:64:3 › queries Precipitation on its own (10.4s)
+  ✓  13 [chromium] › tests/queryEditor.spec.ts:82:1 › custom coordinates are sent to the API (10.3s)
+  ✓  14 [chromium] › tests/queryEditor.spec.ts:95:1 › invalid coordinates show a validation error (9.6s)
+  ✓  16 [chromium] › tests/queryEditor.spec.ts:112:1 › API errors are shown instead of crashing (9.0s)
+  ✓  12 [chromium] › tests/queryEditor.spec.ts:74:1 › multi-metric selection returns several series (12.3s)
+  ✓  15 [chromium] › tests/queryEditor.spec.ts:103:1 › changing the time range changes the requested dates (10.0s)
+
+  16 passed (25.4s)

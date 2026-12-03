@@ -6,7 +6,7 @@ It is one half of the group project **SmartWeather AI – Grafana Weather Analyt
 | Group member | Student no | Part |
 |---|---|---|
 | Rana Neslihan Kurt | 2300006496 | Data source plugin (this repository / folder) |
-| Damla Günendi | _(fill in)_ | Panel plugin: charts, statistics, AI forecast, anomaly detection, risk analysis, CSV export |
+| Damla Günendi | 2200004319 | Panel plugin: charts, statistics, AI forecast, anomaly detection, risk analysis, CSV export |
 
 The plugin UI shows **"Developed by Rana Neslihan Kurt — SEN0415, Fall 2026"** on the configuration page and under every query.
 
