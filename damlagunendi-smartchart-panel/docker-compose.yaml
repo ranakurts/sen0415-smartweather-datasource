@@ -1,0 +1,14 @@
+services:
+  grafana:
+    extends:
+      file: .config/docker-compose-base.yaml
+      service: grafana
+    volumes:
+      - smartweather-grafana-data:/var/lib/grafana
+      - ../sen0415-smartweather-datasource/dist:/var/lib/grafana/plugins/ranakurt-smartweather-datasource:ro
+    environment:
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: "damlagunendi-smartchart-panel,ranakurt-smartweather-datasource"
+
+volumes:
+  smartweather-grafana-data:
+    external: true

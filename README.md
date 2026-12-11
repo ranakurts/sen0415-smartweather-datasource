@@ -1,4 +1,53 @@
-# SmartWeather Data Source (ranakurt-smartweather-datasource)
+# SmartWeather AI – SEN0415 Final Project (Rana Neslihan Kurt & Damla Günendi)
+
+This repository contains **both plugins** of the group project:
+
+| Folder | Plugin | Author |
+|---|---|---|
+| repo root (`src/`, `tests/`) | `ranakurt-smartweather-datasource` – data source (Open-Meteo) | Rana Neslihan Kurt (2300006496) |
+| `damlagunendi-smartchart-panel/` | `damlagunendi-smartchart-panel` – panel (charts, statistics, AI forecast, anomaly detection, risk analysis, CSV export) | Damla Günendi (2200004319) |
+
+**Demo video:** https://youtu.be/e6ACX2ylUZ0
+
+### Run both plugins together
+
+```bash
+npm install && npm run build                       # data source (repo root)
+cd damlagunendi-smartchart-panel
+npm install && npm run build                       # panel
+ln -sfn . ../sen0415-smartweather-datasource       # panel's compose expects the data source at ../sen0415-smartweather-datasource
+docker volume create smartweather-grafana-data
+docker compose up --build
+```
+
+Open http://localhost:3000 → Dashboards → **SmartWeather – İstanbul Canlı** (Grafana 13.2.4).
+
+![Damla's panel fed by Rana's data source](docs/final/damla-panel.jpg)
+
+![Rana's data source – Save & test](docs/final/rana-savetest.jpg)
+
+![Rana's query editor inside Damla's panel](docs/final/rana-query.jpg)
+
+### Bonus claims (group)
+
+| Bonus | Points | Evidence |
+|---|---|---|
+| Datasource add | 5 | `ranakurt-smartweather-datasource` |
+| Datasource ops | 5 | Query parameters, JSON → DataFrame, validation, past-only filter, cache, error handling |
+| Datasource usage | 1 | Panel uses the data source (İstanbul Canlı dashboard) |
+| Panel ops | 15 | Charts, options, tooltips, zoom, statistics cards, CSV export, responsive layout |
+| AI | 10 | Client-side anomaly detection, forecasting (linear regression + exponential smoothing), risk analysis |
+| Test | 1 | Data source: 45 unit + 16 E2E; panel: 339 unit + 35 E2E |
+| GitHub | 1 | This public repository (CI green) |
+| Documentation | 1 | This README |
+| YouTube | 1 | Demo video above |
+| Good code | 1–3 | TypeScript, typed DataFrame contract, pure logic separated from UI |
+
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
+
+---
+
+# Data source plugin: SmartWeather (ranakurt-smartweather-datasource)
 
 Grafana **data source plugin** that brings hourly weather data from the free [Open-Meteo API](https://open-meteo.com/) into Grafana.
 It is one half of the group project **SmartWeather AI – Grafana Weather Analytics** (SEN0415 Advanced Web Programming, İstanbul Kültür University, Fall 2026).
