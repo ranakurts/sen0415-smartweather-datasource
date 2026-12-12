@@ -38,7 +38,7 @@ model beats persistence.
 - **In the panel:** *Forecast insights → Baseline comparison* shows this table live for the selected data.
 - **Experiment on real data:** `npm run experiment` downloads 30 days of hourly Open-Meteo history for
   Istanbul, Ankara and London, runs the backtest for 1, 3, 6 and 12 hour horizons and all four variables, and
-  writes the results to [`docs/ai-experiment.md`](docs/ai-experiment.md).
+  writes the tables to `docs/ai-experiment-results.md`. Results and findings: [`docs/ai-experiment.md`](docs/ai-experiment.md).
 
 ## Layout
 

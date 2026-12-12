@@ -7,7 +7,7 @@
  *
  * For several cities and all four weather variables it downloads 30 days of
  * hourly history and runs the rolling-origin backtest (src/ai/backtest.ts)
- * for different horizons. The results are written to docs/ai-experiment.md.
+ * for different horizons. The raw tables are written to docs/ai-experiment-results.md.
  *
  * This file is intentionally NOT part of `npm run test:ci` because it needs
  * internet access; it lives next to the code it evaluates.
@@ -155,12 +155,12 @@ test('forecasting experiment on Open-Meteo history', async () => {
     '',
     '- MAE is in the unit of the variable; the percentage in brackets is the skill versus naive persistence.',
     '- For very short horizons persistence is a strong baseline because weather changes slowly hour to hour.',
-    '- Variables with a daily cycle (temperature, humidity) favour the seasonal-naive baseline at longer horizons.',
+    '- Seasonal naive only helps at longer horizons, when the daily cycle matters more than the last value.',
     '- The panel shows the same comparison live for the selected data in **Forecast insights → Baseline comparison**.',
     ''
   );
 
-  const output = path.resolve(process.cwd(), 'docs', 'ai-experiment.md');
+  const output = path.resolve(process.cwd(), 'docs', 'ai-experiment-results.md');
   fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(output, lines.join('\n'));
 

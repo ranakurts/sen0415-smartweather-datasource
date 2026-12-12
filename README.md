@@ -28,6 +28,14 @@ Open http://localhost:3000 → Dashboards → **SmartWeather – İstanbul Canl�
 
 ![Rana's query editor inside Damla's panel](docs/final/rana-query.jpg)
 
+### AI evaluation (result)
+
+The panel's forecasting models were compared with naive and seasonal-naive baselines in a rolling-origin
+backtest on 30 days of real Open-Meteo data (Istanbul, Ankara, London; 4 variables; 1–12 h horizons;
+29,424 scored forecasts). Persistence is the strongest model for 1–6 h, Exponential Smoothing is the best of the
+panel's models and beats persistence for precipitation at 6–12 h, and Linear Regression over the whole history
+is the weakest. Full tables and findings: [`damlagunendi-smartchart-panel/docs/ai-experiment.md`](damlagunendi-smartchart-panel/docs/ai-experiment.md).
+
 ### Bonus claims (group)
 
 | Bonus | Points | Evidence |
