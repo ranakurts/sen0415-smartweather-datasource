@@ -13,13 +13,62 @@ import {
 interface Props {
   series: ChartSeries[];
   compact?: boolean;
+  /** One line per series instead of cards; used on short panels so the chart keeps its space. */
+  dense?: boolean;
 }
 
 export const StatisticsCards: React.FC<Props> = ({
   series,
   compact = false,
+  dense = false,
 }) => {
   const theme = useTheme2();
+
+  if (dense) {
+    return (
+      <div
+        data-testid="statistics-dense"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+          padding: '4px 6px',
+          fontSize: 11,
+          boxSizing: 'border-box',
+        }}
+      >
+        {series.map((item) => {
+          const stats = calculateStatistics(item.points);
+          const display = getDisplayProcessor({ field: item.field, theme });
+          const format = (value: number | null) =>
+            value === null ? 'N/A' : formattedValueToString(display(value));
+
+          return (
+            <div
+              key={item.id}
+              style={{ display: 'flex', flexWrap: 'wrap', columnGap: 10, rowGap: 0, alignItems: 'baseline' }}
+            >
+              <span style={{ fontWeight: 600, color: theme.colors.text.secondary }}>{item.name}</span>
+              {[
+                { label: 'Latest value', value: stats.latest, color: '#5794F2' },
+                { label: 'Average', value: stats.average, color: '#B877D9' },
+                { label: 'Minimum', value: stats.min, color: '#73BF69' },
+                { label: 'Maximum', value: stats.max, color: '#FF9830' },
+              ].map((entry) => (
+                <span key={entry.label} style={{ whiteSpace: 'nowrap' }}>
+                  <span style={{ color: theme.colors.text.secondary, fontSize: 10 }}>{entry.label} </span>
+                  <strong style={{ color: entry.color }}>{format(entry.value)}</strong>
+                </span>
+              ))}
+              <span style={{ color: theme.colors.text.secondary, fontSize: 10, whiteSpace: 'nowrap' }}>
+                Measurements: {stats.count} · Missing: {stats.missingCount}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
 
   return (
     <div

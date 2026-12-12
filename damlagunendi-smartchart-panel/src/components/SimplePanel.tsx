@@ -43,6 +43,9 @@ export const SimplePanel: React.FC<Props> = ({
   const footerHeight = compact ? 24 : 28;
   const availableHeight = Math.max(0, height - footerHeight);
 
+  // On short panels the statistics collapse to one line per series so the chart keeps enough room.
+  const denseStatistics = availableHeight < 420 || series.length > 2;
+
   const maxStatsHeight = Math.floor(
     Math.min(
       availableHeight * 0.4,
@@ -98,7 +101,7 @@ export const SimplePanel: React.FC<Props> = ({
             flexShrink: 0,
           }}
         >
-          <StatisticsCards series={series} compact={compact} />
+          <StatisticsCards series={series} compact={compact} dense={denseStatistics} />
         </div>
       )}
 
@@ -147,8 +150,9 @@ export const SimplePanel: React.FC<Props> = ({
           color: theme.colors.text.secondary,
         }}
       >
-        Developed by Damla Günendi
-        — SEN0415, Fall 2026
+        {width < 360
+          ? 'Developed by Damla Günendi'
+          : 'Developed by Damla Günendi — SEN0415, Fall 2026'}
       </div>
     </div>
   );

@@ -13,7 +13,10 @@ import {
 
 import {
   generateForecastInsight,
+  prepareForecastData,
 } from '../ai/forecasting';
+import { runBacktest } from '../ai/backtest';
+import { BaselineComparison } from './BaselineComparison';
 
 import {
   ForecastSeries,
@@ -483,6 +486,16 @@ export const ForecastInsights: React.FC<Props> = ({
               validation performance.
             </div>
 
+            {/* BASELINE COMPARISON (rolling backtest) */}
+
+            <BaselineComparison
+              backtest={runBacktest(
+                prepareForecastData(source.points),
+                { horizonHours: result.forecastHours }
+              )}
+              formatValue={formatValue}
+            />
+
             {/* FORECAST SUMMARY */}
 
             <div
@@ -619,10 +632,13 @@ export const ForecastInsights: React.FC<Props> = ({
                 paddingTop: 8,
               }}
             >
-              Methodology: chronological 80/20
-              train-validation split, model comparison
-              using MAE, and final model fitting using
-              all valid historical measurements.
+              Methodology: model selection uses a
+              chronological 80/20 train-validation split
+              (MAE); the final model is fitted on all valid
+              measurements. The baseline comparison repeats
+              train-then-forecast at several past origins
+              (rolling-origin backtest) and compares the
+              models with naive and seasonal-naive baselines.
             </div>
           </section>
         );

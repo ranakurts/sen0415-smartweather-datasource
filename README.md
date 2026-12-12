@@ -35,13 +35,13 @@ Open http://localhost:3000 → Dashboards → **SmartWeather – İstanbul Canl�
 | Datasource add | 5 | `ranakurt-smartweather-datasource` |
 | Datasource ops | 5 | Query parameters, JSON → DataFrame, validation, past-only filter, cache, error handling |
 | Datasource usage | 1 | Panel uses the data source (İstanbul Canlı dashboard) |
-| Panel ops | 15 | Charts, options, tooltips, zoom, statistics cards, CSV export, responsive layout |
-| AI | 10 | Client-side anomaly detection, forecasting (linear regression + exponential smoothing), risk analysis |
-| Test | 1 | Data source: 45 unit + 16 E2E; panel: 339 unit + 35 E2E |
+| Panel ops | 15 | Charts, options, tooltips, zoom, statistics cards, CSV export, responsive layout (toolbar, legend, axes and statistics adapt to the panel size) |
+| AI | 10 | Client-side anomaly detection, forecasting (linear regression + exponential smoothing), risk analysis; **evaluated against naive and seasonal-naive baselines with a rolling-origin backtest** (shown live in the panel) and an experiment on 30 days of real Open-Meteo data for 3 cities ([`damlagunendi-smartchart-panel/docs/ai-experiment.md`](damlagunendi-smartchart-panel/docs/ai-experiment.md)) |
+| Test | 1 | Data source: 45 unit + 16 E2E; panel: 380 unit/component + 35 E2E |
 | GitHub | 1 | This public repository (CI green) |
 | Documentation | 1 | This README |
 | YouTube | 1 | Demo video above |
-| Good code | 1–3 | TypeScript, typed DataFrame contract, pure logic separated from UI |
+| Good code | 1–3 | TypeScript, typed DataFrame contract; chart split into small components and hooks (`damlagunendi-smartchart-panel/src/components/chart/`), pure logic in tested utils; CI on GitHub Actions |
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 
